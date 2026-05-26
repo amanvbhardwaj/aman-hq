@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aman Life HQ</title>
+<style>
+:root{--bg:#0f0f1a;--card:#1a1a2e;--accent:#7c6af7;--accent2:#f7a76c;--green:#4caf86;--red:#e05c5c;--text:#e8e8f0;--muted:#8888aa;--border:#2a2a3e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 12px;display:flex;align-items:center;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:100}
+nav button{background:none;border:none;color:var(--muted);padding:13px 10px;cursor:pointer;font-size:12px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+nav button.active,nav button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-title{font-size:14px;font-weight:700;color:var(--text);margin-right:8px;white-space:nowrap}
+section{display:none;padding:14px;max-width:720px;margin:0 auto}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.dh{font-size:19px;font-weight:700;margin-bottom:3px}
+.ds{font-size:12px;color:var(--muted);margin-bottom:12px}
+.bar-bg{background:var(--border);border-radius:6px;height:7px}
+.bar-fill{height:7px;border-radius:6px;transition:width .5s}
+.bg{background:var(--green)}.bw{background:var(--accent2)}.br{background:var(--red)}
+.bl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.bitem{margin-bottom:10px}
+input[type=number],input[type=text],select,textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 10px;font-size:13px;width:100%;margin-top:5px}
+textarea{min-height:60px;resize:vertical}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;margin-top:7px;width:100%;font-weight:600}
+.btn:hover{opacity:.9}.btn-g{background:var(--green)}.btn-r{background:var(--red)}.btn-o{background:var(--accent2);color:#111}
+.btn-sm{padding:5px 12px;font-size:12px;width:auto;margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.snum{font-size:20px;font-weight:700}.slb{font-size:11px;color:var(--muted);margin-top:2px}
+.sg{color:var(--green)}.sr{color:var(--red)}.so{color:var(--accent2)}.sp{color:var(--accent)}
+.ti{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.ti:last-child{border-bottom:none}
+.ti input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin-top:2px;flex-shrink:0;cursor:pointer}
+.tb{flex:1}
+.tt{font-size:13px;font-weight:500;cursor:pointer}
+.tt.done{text-decoration:line-through;color:var(--muted)}
+.ttm{font-size:10px;color:var(--accent);font-weight:600;margin-bottom:1px}
+.td{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;display:none;white-space:pre-wrap}
+.td.open{display:block}
+.tsk{background:none;border:1px solid var(--red);color:var(--red);font-size:10px;padding:2px 5px;border-radius:4px;cursor:pointer;flex-shrink:0}
+.tsk.c{background:var(--red);color:#fff}
+.gi{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.gi input[type=checkbox]{accent-color:var(--green);width:15px;height:15px}
+.gi.ck span{text-decoration:line-through;color:var(--muted)}
+.ct{font-size:10px;padding:2px 6px;border-radius:10px;margin-left:auto;flex-shrink:0}
+.sr2{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sr2:last-child{border-bottom:none}
+.lr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.lr:last-child{border-bottom:none}
+.ldl{background:none;border:none;color:var(--red);cursor:pointer;font-size:13px;padding:2px 5px}
+.wb{background:#1a1200;border:1px solid #3a2800;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:var(--accent2)}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;margin:2px}
+.pp{background:#2a2050;color:var(--accent)}.pg{background:#0d2419;color:var(--green)}.po{background:#2e1f0a;color:var(--accent2)}
+/* Split styles */
+.friend-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.friend-row:last-child{border-bottom:none}
+.friend-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.split-item{padding:10px;background:var(--bg);border-radius:8px;margin-bottom:8px;border:1px solid var(--border)}
+.owe-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border)}
+.owe-row:last-child{border-bottom:none}
+.settle-btn{background:var(--green);border:none;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;cursor:pointer}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-title">🏠 HQ</span>
+  <button class="active" onclick="show('today',this)">Today</button>
+  <button onclick="show('plan',this)">Year Plan</button>
+  <button onclick="show('budget',this)">Budget</button>
+  <button onclick="show('grocery',this)">Grocery</button>
+  <button onclick="show('meals',this)">Meals</button>
+  <button onclick="show('workout',this)">Workout</button>
+  <button onclick="show('supps',this)">Supps</button>
+  <button onclick="show('split',this)">💸 Split</button>
+  <button onclick="show('savings',this)">Savings</button>
+</nav>
+
+<!-- TODAY -->
+<section id="today" class="active">
+  <div class="dh" id="todayDate"></div>
+  <div class="ds" id="todaySub">Daily cap: $20–25 CAD outside fixed bills</div>
+  <div class="wb" id="weatherBanner"></div>
+  <div class="card"><h2>Progress</h2>
+    <div class="bl"><span id="tdone">0 done</span><span id="ttot"></span></div>
+    <div class="bar-bg"><div class="bar-fill bg" id="tbar" style="width:0%"></div></div>
+  </div>
+  <div class="card"><h2>Schedule — tap title for steps</h2><div id="taskList"></div></div>
+</section>
+
+<!-- YEAR PLAN -->
+<section id="plan">
+  <div class="dh">📅 Year Plan 2026–2027</div>
+  <div class="ds">Navigate any week · see full schedule</div>
+  <div class="card">
+    <h2>Jump to Week</h2>
+    <input type="date" id="planDate" style="margin-bottom:8px"/>
+    <button class="btn btn-sm" style="width:auto" onclick="loadWeekPlan()">Go</button>
+  </div>
+  <div id="weekPlanOutput"></div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget">
+  <div class="dh">💰 Budget</div>
+  <div class="ds" id="budgetMonth"></div>
+  <div class="grid2">
+    <div class="sbox"><div class="snum sp">$3,800</div><div class="slb">Income</div></div>
+    <div class="sbox"><div class="snum sr">$2,770</div><div class="slb">Fixed Bills</div></div>
+    <div class="sbox"><div class="snum so" id="spentStat">$0</div><div class="slb">Spent (variable)</div></div>
+    <div class="sbox"><div class="snum sg" id="leftStat">$1,030</div><div class="slb">Left This Month</div></div>
+  </div>
+  <div class="card"><h2>Fixed Bills — locked</h2>
+    <div class="bitem"><div class="bl"><span>Rent</span><span>$1,700</span></div><div class="bar-bg"><div class="bar-fill br" style="width:100%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Send Home (India)</span><span>$1,000</span></div><div class="bar-bg"><div class="bar-fill br" style="width:100%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Rogers</span><span>$70</span></div><div class="bar-bg"><div class="bar-fill bw" style="width:7%"></div></div></div>
+  </div>
+  <div class="card"><h2>Variable Targets</h2>
+    <div class="bitem"><div class="bl"><span>Groceries</span><span id="gS">$0/$280</span></div><div class="bar-bg"><div class="bar-fill bg" id="gF" style="width:0%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Transit (TTC)</span><span id="tS">$0/$100</span></div><div class="bar-bg"><div class="bar-fill bg" id="tF" style="width:0%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Eating Out</span><span id="eS">$0/$80</span></div><div class="bar-bg"><div class="bar-fill bg" id="eF" style="width:0%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Supplements</span><span id="ssS">$0/$40</span></div><div class="bar-bg"><div class="bar-fill bg" id="ssF" style="width:0%"></div></div></div>
+    <div class="bitem"><div class="bl"><span>Misc</span><span id="mS">$0/$100</span></div><div class="bar-bg"><div class="bar-fill bg" id="mF" style="width:0%"></div></div></div>
+  </div>
+  <div class="card"><h2>Log Spend</h2>
+    <input type="text" id="sdesc" placeholder="What did you buy?"/>
+    <input type="number" id="samt" placeholder="Amount $CAD" style="margin-top:6px"/>
+    <select id="scat" style="margin-top:6px">
+      <option value="groceries">Groceries</option>
+      <option value="transit">Transit</option>
+      <option value="eating">Eating Out</option>
+      <option value="supps">Supplements</option>
+      <option value="misc">Misc</option>
+    </select>
+    <button class="btn btn-g" onclick="logSpend()">+ Add Spend</button>
+  </div>
+  <div class="card"><h2>Spend Log</h2><div id="spendLog"></div></div>
+</section>
+
+<!-- GROCERY -->
+<section id="grocery">
+  <div class="dh">🛒 Grocery</div>
+  <div class="ds">Weekly budget: $65–$70 · No Frills 198 Front St E</div>
+  <div class="card"><h2>Quick Add Item</h2>
+    <input type="text" id="customItem" placeholder="Add item to list"/>
+    <button class="btn btn-sm" style="width:auto;margin-top:6px" onclick="addCustomGrocery()">+ Add</button>
+  </div>
+  <div class="card"><h2>This Week — tap to check off</h2>
+    <div id="groceryList"></div>
+    <button class="btn btn-r" style="margin-top:10px" onclick="resetGrocery()">Reset List</button>
+  </div>
+  <div class="card"><h2>Best Stores Near 16 Bonnycastle</h2>
+    <div style="font-size:13px;line-height:2.1">
+      🥇 <b>No Frills</b> — 198 Front St E · 10 min walk · cheapest overall<br>
+      🥈 <b>Food Basics</b> — Queen St area · often cheaper on produce<br>
+      🥉 <b>Metro</b> — 111 Front St E · emergency only — pricier<br>
+      📦 <b>Costco</b> — Queensway · bulk oats/creatine/yogurt · go monthly<br>
+      🌿 <b>Bulk Barn</b> — oats/almonds/creatine by weight · cheapest per gram
+    </div>
+  </div>
+</section>
+
+<!-- MEALS -->
+<section id="meals">
+  <div class="dh">🍽️ Meals</div>
+  <div class="ds" id="mealDay"></div>
+  <div class="card"><h2>Protein Tracker</h2>
+    <div class="bl"><span id="protLabel">0g logged</span><span>140g target</span></div>
+    <div class="bar-bg"><div class="bar-fill bg" id="protBar" style="width:0%"></div></div>
+    <input type="number" id="protInput" placeholder="Add protein grams" style="margin-top:8px"/>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-g btn-sm" style="margin-top:6px;flex:1" onclick="addProtein()">+ Log</button>
+      <button class="btn btn-r btn-sm" style="margin-top:6px;flex:1" onclick="resetProtein()">Reset</button>
+    </div>
+  </div>
+  <div id="mealPlan"></div>
+  <div class="card"><h2>Year Meal Rotation (repeating weekly)</h2>
+    <div style="font-size:12px;line-height:2;color:var(--muted)">
+      <b style="color:var(--text)">Mon:</b> Protein Oats · Dal+Rice+Sabzi · Tofu/Paneer Curry<br>
+      <b style="color:var(--text)">Tue:</b> Overnight Oats · Rajma Quinoa Bowl · Home Curry<br>
+      <b style="color:var(--text)">Wed:</b> Besan Chilla · Dal+Rice · Post-Badminton Wrap<br>
+      <b style="color:var(--text)">Thu:</b> Overnight Oats · Tofu Bhurji+Roti · Light pre-therapy<br>
+      <b style="color:var(--text)">Fri:</b> Smoothie+Toast · Paneer Quinoa · Dal+Veg<br>
+      <b style="color:var(--text)">Sat:</b> Poha+Shake · Meal Prep Bowl · Chana Salad+Roti<br>
+      <b style="color:var(--text)">Sun:</b> Idli+Sambar · Rajma+Rice · Tofu Stir Fry<br>
+      <span style="color:var(--accent2)">One eating-out meal per week: Chipotle or similar — budget $15–$20</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORKOUT -->
+<section id="workout">
+  <div class="dh">🏋️ Workout</div>
+  <div class="ds" id="workoutDay"></div>
+  <div id="workoutContent"></div>
+  <div class="card"><h2>Year Training Plan Summary</h2>
+    <div style="font-size:12px;line-height:2;color:var(--muted)">
+      <b style="color:var(--text)">Mon:</b> Zone 2 Run 45min + Lower Body Strength<br>
+      <b style="color:var(--text)">Tue:</b> Upper Body Strength + HYROX Intervals<br>
+      <b style="color:var(--text)">Wed:</b> Light Mobility + Badminton (HYROX cardio)<br>
+      <b style="color:var(--text)">Thu:</b> Tempo Run or Row 40min<br>
+      <b style="color:var(--text)">Fri:</b> HYROX Circuit 4 Rounds<br>
+      <b style="color:var(--text)">Sat:</b> Long Easy Run/Walk 60min + Meal Prep<br>
+      <b style="color:var(--text)">Sun:</b> Active Recovery + Walk<br>
+      <span style="color:var(--accent2)">HYROX Race Target: November 2026 · Toronto</span>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLEMENTS -->
+<section id="supps">
+  <div class="dh">💊 Supplements</div>
+  <div class="ds">Daily checklist · resets at midnight</div>
+  <div class="card"><h2>Morning — with breakfast</h2><div id="suppMorning"></div></div>
+  <div class="card"><h2>Evening — after dinner</h2><div id="suppEvening"></div></div>
+  <div class="card"><h2>Budget Stack (~$74 CAD / 3–4 months)</h2>
+    <div style="font-size:12px;line-height:2.2">
+      🏆 <b>Kirkland Multivitamin</b> — $18 · Costco · covers D3, B12, Zinc, C, E, A<br>
+      👁️ <b>NOW Foods Lutein 10mg + Zeaxanthin</b> — $18 · Amazon.ca · lazy eye<br>
+      💪 <b>Creatine Monohydrate 500g</b> — $18 · Bulk Barn or Amazon.ca<br>
+      🐟 <b>Algae Omega-3</b> — $20 · Costco Kirkland brand<br>
+      🌿 <b>Glucomannan</b> — $15 · Shoppers Drug Mart<br>
+      <span style="color:var(--green)">Total: ~$89 CAD · lasts 3–4 months · under $1/day</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT BILLS -->
+<section id="split">
+  <div class="dh">💸 Bill Splitter</div>
+  <div class="ds">Split costs with friends · track who owes what</div>
+  <div class="card"><h2>Add Friend</h2>
+    <input type="text" id="friendName" placeholder="Friend's name"/>
+    <button class="btn btn-sm" style="width:auto;margin-top:6px" onclick="addFriend()">+ Add Friend</button>
+    <div id="friendList" style="margin-top:10px"></div>
+  </div>
+  <div class="card"><h2>Add Shared Expense</h2>
+    <input type="text" id="expDesc" placeholder="What was the expense? (e.g. Dinner, Groceries)"/>
+    <input type="number" id="expAmt" placeholder="Total amount $CAD" style="margin-top:6px"/>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;margin-bottom:4px">Paid by:</div>
+    <select id="expPaidBy" style="margin-top:0"></select>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;margin-bottom:4px">Split between (select all involved):</div>
+    <div id="splitCheckboxes" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"></div>
+    <button class="btn btn-o" onclick="addExpense()" style="margin-top:10px">+ Add Expense</button>
+  </div>
+  <div class="card"><h2>Who Owes What</h2><div id="oweSummary"></div></div>
+  <div class="card"><h2>Expense History</h2><div id="expHistory"></div></div>
+</section>
+
+<!-- SAVINGS -->
+<section id="savings">
+  <div class="dh">💸 Savings</div>
+  <div class="ds">Goal: $270/month · forced first before spending</div>
+  <div style="text-align:center;padding:10px 0 16px">
+    <div style="font-size:36px;font-weight:700;color:var(--green)" id="savNum">$0</div>
+    <div style="font-size:12px;color:var(--muted)">saved this month</div>
+  </div>
+  <div class="card">
+    <div class="bl"><span id="savLabel">$0 of $270</span><span id="savPct">0%</span></div>
+    <div class="bar-bg"><div class="bar-fill bg" id="savBar" style="width:0%"></div></div>
+  </div>
+  <div class="card"><h2>Log a Transfer</h2>
+    <input type="number" id="savInput" placeholder="Amount transferred to savings $"/>
+    <button class="btn btn-g" onclick="addSaving()">+ Add Saving</button>
+    <button class="btn btn-r" style="margin-top:6px" onclick="resetSavings()">Reset Month</button>
+  </div>
+  <div class="card"><h2>12-Month Savings Target</h2>
+    <div style="font-size:12px;line-height:2;color:var(--muted)">
+      Monthly target: <b style="color:var(--green)">$270</b><br>
+      12-month target: <b style="color:var(--green)">$3,240</b><br>
+      Budget breakdown per month:<br>
+      Income $3,800 − Rent $1,700 − Home $1,000 − Rogers $70 − Groceries $280 − Transit $100 − Eating $80 − Supps $40 − Misc $100 = <b style="color:var(--green)">$430 left</b><br>
+      Savings $270 + Emergency buffer $160 ✅
+    </div>
+  </div>
+</section>
+
+<script>
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SK='hq2_';
+const WEATHER={4:'May: 10–18°C · Light jacket for morning runs · Waterfront windy',5:'June: 16–24°C · Warm · Sunscreen + extra hydration',6:'July: 18–28°C · HOT+humid · Run before 7AM or after 6PM · Sunscreen+hat mandatory',7:'August: 18–27°C · Hot+humid · Extra water · Heat exhaustion risk · Run early',8:'September: 15–22°C · Perfect running weather · Light layers in evening',9:'October: 8–15°C · Long sleeves + light gloves for morning runs',10:'November: 2–8°C · Cold · Running tights + warm jacket · HYROX race month',11:'December: −5–2°C · Very cold · Indoor workouts or full winter gear',0:'January: −8–0°C · Winter · Indoor workouts · TTC likely delayed — leave early',1:'February: −8–2°C · Cold · Indoor training focus',2:'March: −2–8°C · Getting warmer · Start outdoor runs again',3:'April: 5–15°C · Spring · Outdoor running season begins again'};
+
+const SCHED={
+1:[{t:'06:45',n:'Wake • Hydrate • Weigh-in',d:'1. Alarm off — NO snooze. Sit up.\n2. Drink 500mL water from nightstand.\n3. Bathroom + brush teeth.\n4. Step on scale → log Apple Health.\n5. Open blinds (circadian reset).\n6. Cold water on face.\n7. Morning supplements (see Supps tab).\n8. 5 deep breaths: 4-sec in, hold 2, 6-sec out.\n9. No phone for first 10 min.'},
+{t:'07:00',n:'Mobility + Activation 10 min',d:'1. Neck rolls ×5 each\n2. Shoulder circles ×10 fwd+back\n3. Cat-cow ×10 slow\n4. Hip circles ×10 each\n5. Leg swings ×10 each\n6. Ankle circles ×10\n7. BW squat ×10 slow\nVideo → search: 10 minute runner mobility'},
+{t:'07:15',n:'Pre-Workout Snack',d:'1 banana + black coffee or green tea\nEat 15 min before workout. Never train fasted.'},
+{t:'07:30',n:'Zone 2 Run — 45 min',d:'WARM UP 5 min: walk 2 min → light jog 3 min\nMAIN 35 min: HR 130–150 bpm · conversational pace\nRoute: waterfront trail near 16 Bonnycastle\nCOOLDOWN 5 min: jog → walk · calf stretch 2 min · quad 1 min\nyoutu.be/e4bJgD1L7ZY'},
+{t:'08:20',n:'Lower Body Strength 45 min',d:'WARM UP: 10 BW squats + 10 glute bridges + 10 leg swings\n1. Goblet Squat 4×10 rest 60s — youtu.be/MeIiIdhvXT4\n2. Romanian Deadlift 3×12 rest 60s — youtu.be/2SHsk9AzdjA\n3. Walking Lunges 3×12 each rest 60s\n4. Calf Raises 3×15 rest 45s\n5. Dead Bug 3×10 each rest 45s\nCOOLDOWN: hip flexor 60s + hamstring stretch'},
+{t:'09:15',n:'Transition Buffer 15 min',d:'1. Cool shower 3 min\n2. Dress for work 5 min\n3. Pack: water + lunch + headphones\n4. Leave on time. Never skip.'},
+{t:'09:30',n:'Breakfast — Protein Oats',d:'60g oats + 250mL soy milk → microwave 2.5 min → cool → stir in 1 scoop protein\nTop: 1 tbsp chia + 100g berries\n~500 kcal / 35g protein'},
+{t:'10:00',n:'Work 9AM–5PM',d:'Deep work. Water every hour. Stand 2 min/60 min. Coffee cutoff 2PM.'},
+{t:'12:30',n:'Lunch — Dal + Rice + Sabzi + Salad',d:'Heat containers 5 min: 1 cup dal + 1 cup rice + sabzi\nSalad: cucumber + tomato + lemon + salt\n~550 kcal / 25g protein\nEat away from screen — 30 min break.'},
+{t:'15:30',n:'Snack — Protein Shake or Wrap',d:'A: 1 scoop protein + 300mL soy milk ~200kcal/25g\nB: tofu/paneer wrap + mint chutney ~250kcal/22g\nGlucomannan capsule + water before snack.'},
+{t:'18:00',n:'Dinner — Tofu/Paneer Curry + Rotis',d:'1. Heat oil + cumin\n2. Onion 4 min\n3. Tomato + turmeric + coriander + chili + garam masala 3 min\n4. Tofu/paneer cubed → simmer 8 min\n5. Serve 2 rotis + 1 cup steamed veg\n~600 kcal / 35g protein'},
+{t:'19:15',n:'After-Dinner Walk 20 min',d:'Wait 10 min after eating. Easy pace. Waterfront. No scrolling.'},
+{t:'19:40',n:'Meditation 10 min',d:'Sit upright · jaw relaxed · eyes closed\n4-sec inhale → hold 2 → 6-sec exhale. 10 min.\nApp: Insight Timer (free)'},
+{t:'19:55',n:'French Practice 15 min',d:'Duolingo or Pimsleur. Timer. Keep streak.'},
+{t:'20:10',n:'Call Mom 5 min — Call 1',d:'First call.'},
+{t:'20:20',n:'Certification Study 45 min',d:'One topic. Phone down. Timer on. Write 1–2 bullets after.'},
+{t:'21:10',n:'Read Book 20 min',d:'Physical book or Kindle. No phone.'},
+{t:'21:30',n:'Diary 10 min',d:'1. What went well?\n2. What to improve?\n3. Tomorrow intention.'},
+{t:'21:45',n:'Call Mom 5 min — Call 2',d:'Second call. 5 min.'},
+{t:'21:55',n:'Supplements + Shutdown',d:'Creatine 3–5g in water\nB12 1000mcg (Mon only)\nPrep clothes + fill water bottle + dim lights.'},
+{t:'22:30',n:'Sleep — Lights Out',d:'In bed by 10:30 PM. 7.5–8 hrs.\nIf mind races: 4-in, hold 2, 6-out for 5 min.'}],
+2:[{t:'06:45',n:'Wake • Hydrate',d:'500mL water. Supplements. No phone 10 min.'},
+{t:'07:00',n:'Upper Body Strength 50 min',d:'WARM UP: arm circles ×10 + scapular push-ups ×10\n1. Push-ups 4×15 rest 60s — youtu.be/IODxDxX7oi4\n2. Dumbbell Row 3×12 each rest 60s\n3. Shoulder Press 3×12 rest 60s\n4. Lat Pulldown 3×12 rest 60s\n5. Bicep Curl 3×12 rest 45s\n6. Tricep Overhead 3×12 rest 45s\nCOOLDOWN: chest + lat + neck rolls'},
+{t:'07:55',n:'HYROX Intervals 20 min',d:'1. Burpee Broad Jumps 5×5 rest 45s — youtu.be/auBLPXO8Fww\n2. SkiErg 5×10 pulls rest 45s — search: hyrox skierg technique\n3. 200m fast run or 1 min all-out jog'},
+{t:'08:20',n:'Transition Buffer 15 min',d:'Shower + change.'},
+{t:'08:35',n:'Breakfast — Overnight Oats',d:'Pre-made jar: oats + soy milk + protein + chia + berries. 30 sec.'},
+{t:'10:00',n:'Work 9AM–5PM',d:'Focus. Water every hour.'},
+{t:'12:30',n:'Lunch — Rajma Quinoa Bowl + Yogurt',d:'Heat rajma + quinoa + salad + 150g Greek yogurt. ~600 kcal / 30g protein.'},
+{t:'15:30',n:'Snack — Protein Shake',d:'1 scoop + 300mL soy milk.'},
+{t:'18:00',n:'Dinner — Home Curry or Chipotle',d:'Home: Dal + tofu + veg + 2 rotis ~600 kcal\nChipotle (once/week max): brown rice + beans + sofritas + fajita veg + guac (free) ~750 kcal'},
+{t:'19:15',n:'After-Dinner Walk 20 min',d:'Easy pace. No scrolling.'},
+{t:'19:40',n:'Meditation 10 min',d:'4-sec in → hold 2 → 6-sec out.'},
+{t:'20:10',n:'Call Mom 5 min — Call 1',d:''},
+{t:'20:20',n:'Recovery Mobility 15 min',d:'Hip flexor 60s each. Hamstring 60s. Chest opener 60s.'},
+{t:'21:00',n:'Read 20 min',d:''},{t:'21:25',n:'Diary 10 min',d:''},
+{t:'21:45',n:'Call Mom 5 min — Call 2',d:''},
+{t:'21:55',n:'Supplements + Shutdown',d:'Creatine daily. B12 Tue. Screens off.'},
+{t:'22:30',n:'Sleep',d:'Lights out.'}],
+3:[{t:'06:45',n:'Wake • Hydrate',d:'500mL water. Supplements. No phone 10 min.'},
+{t:'07:00',n:'Light Mobility 15 min',d:'Cat-cow ×10 · hip circles ×10 · shoulder rolls ×10 · forward fold 30s ×3\nLight only — badminton tonight.'},
+{t:'08:00',n:'Breakfast — Besan Chilla + Yogurt',d:'1. Mix 100g besan + 150mL water whisked smooth\n2. Add onion + tomato + chili + turmeric + coriander + salt\n3. Non-stick pan · pour round · 3–4 min · flip · 2 min\n4. Make 2–3 cheelas\n5. Serve with 150g Greek yogurt + mint chutney\n~400 kcal / 28g protein'},
+{t:'09:00',n:'Work 9AM–5PM',d:''},
+{t:'12:30',n:'Lunch — Dal + Rice + Salad',d:'Heat from containers. Fresh salad.'},
+{t:'15:30',n:'Snack',d:'Roasted chana + yogurt.'},
+{t:'17:30',n:'Grocery Run — Wednesday weekly',d:'Budget: $65–70 max\nNo Frills 198 Front St E OR Food Basics\nBuy list in Grocery tab.'},
+{t:'18:45',n:'Leave for Badminton',d:'15–20 min early. Water + racket + change. Eat AFTER.'},
+{t:'19:00',n:'Badminton Session',d:'WARM UP 5 min: rallies + side shuffles\nPLAY: competitive · lateral + explosive\nCOOLDOWN: walk + calf + shoulder. 500mL water.'},
+{t:'21:00',n:'Post-Badminton Dinner — Wrap + Yogurt',d:'Pre-cooked paneer/tofu · microwave 90s · roti + cucumber + mint chutney\nWith 150g yogurt. ~450 kcal / 30g protein.'},
+{t:'21:30',n:'Meditation 10 min',d:'Wind-down. 4-in, hold 2, 6-out.'},
+{t:'21:45',n:'Call Mom 5 min',d:''},{t:'21:55',n:'French 15 min',d:'Keep streak.'},
+{t:'22:15',n:'Diary 10 min',d:''},{t:'22:30',n:'Sleep',d:'Lights out.'}],
+4:[{t:'06:45',n:'Wake • Hydrate',d:'500mL water. Supplements. No phone 10 min.'},
+{t:'07:00',n:'Tempo Run or Row 40 min',d:'WARM UP 5 min: walk 2 min + easy jog 3 min\nMAIN 30 min: 70–80% max HR · comfortably hard\nCOOLDOWN 5 min: walk + calf + hip flexor'},
+{t:'07:45',n:'Transition Buffer 15 min',d:'Shower + breakfast.'},
+{t:'08:05',n:'Breakfast — Overnight Oats',d:'Pre-made jar from fridge.'},
+{t:'09:00',n:'Work 9AM–5PM',d:''},
+{t:'12:30',n:'Lunch — Tofu Bhurji + Roti + Salad',d:'1. Crumble 150g tofu 2. Oil + cumin 3. Onion 3 min\n4. Tomato + turmeric + chili 3 min 5. Tofu 5 min 6. Lemon\n2 rotis + salad ~500 kcal / 28g protein'},
+{t:'15:30',n:'Snack',d:'Roasted chana + tea.'},
+{t:'17:00',n:'Early Dinner Before Therapy',d:'1 cup rice + 1 cup dal + veg. Light.\n~450 kcal / 20g protein. Finish by 5:30 PM.'},
+{t:'17:40',n:'Leave for Therapy',d:'20 min early. Walk if possible.'},
+{t:'18:00',n:'Therapy — 6PM Fixed',d:'Protected. Unconditional.'},
+{t:'19:30',n:'Post-Therapy Walk 15 min',d:'Easy walk. No scrolling. Let session settle.'},
+{t:'19:50',n:'Meditation 10 min',d:'Nervous system reset.'},
+{t:'20:05',n:'French 15 min',d:''},{t:'20:25',n:'Call Mom 5 min — Call 1',d:''},
+{t:'20:35',n:'Read 20 min',d:''},{t:'21:00',n:'Diary 10 min',d:''},
+{t:'21:15',n:'Call Mom 5 min — Call 2',d:''},
+{t:'22:00',n:'Supplements + Shutdown',d:'B12 if not yet this week. Screens off.'},
+{t:'22:30',n:'Sleep',d:'Lights out.'}],
+5:[{t:'06:45',n:'Wake • Hydrate',d:'500mL water. Supplements. No phone 10 min.'},
+{t:'07:00',n:'HYROX Circuit 45 min',d:'WARM UP 5 min: 30 jumping jacks + arm swings + hip circles\n4 ROUNDS:\n1. Wall Balls ×15 rest 30s — youtu.be/f1N2UQ7d6h8\n2. Farmer Carry 20m each hand rest 30s\n3. Sandbag Lunges ×10 each leg rest 45s\n4. Burpee Broad Jumps ×8 rest 45s — youtu.be/auBLPXO8Fww\nCOOLDOWN 5 min: forward fold + hip flexor'},
+{t:'07:50',n:'Transition Buffer 15 min',d:'Shower + change.'},
+{t:'08:10',n:'Breakfast — Protein Smoothie + Toast',d:'Blend: 250mL soy milk + 1 scoop protein + 100g berries + 1 tbsp PB + spinach\n2 slices toast + PB. ~500 kcal / 35g protein.'},
+{t:'09:00',n:'Work 9AM–5PM',d:''},
+{t:'12:30',n:'Lunch — Paneer Quinoa Bowl',d:'Heat paneer + quinoa + salad. ~550 kcal / 30g protein.'},
+{t:'15:30',n:'Snack — Protein Shake',d:''},
+{t:'18:30',n:'Tennis or Active Cardio',d:'Tennis: warm-up rallies 5 min. 15 min commute buffer.\nIf no tennis: brisk walk 45 min.'},
+{t:'20:15',n:'Dinner',d:'Dal + tofu/paneer + veg. ~600 kcal / 30g protein.'},
+{t:'21:00',n:'After-Dinner Walk 20 min',d:''},
+{t:'21:25',n:'Meditation 10 min',d:''},
+{t:'21:40',n:'Call Mom 5 min',d:''},{t:'21:50',n:'French 15 min',d:''},
+{t:'22:10',n:'Diary 10 min',d:'End of week reflection.'},
+{t:'22:30',n:'Sleep',d:'Lights out.'}],
+6:[{t:'08:00',n:'Wake • Hydrate',d:'Easy morning. 500mL water. Supplements.'},
+{t:'08:30',n:'Long Easy Run or Walk 60 min',d:'WARM UP: walk 5 min\n50 min easy run/walk. HR under 140. Waterfront.\nCOOLDOWN: walk 5 min. Stretch calves + quads + hamstrings + hips 2 min each.'},
+{t:'09:45',n:'Shower',d:''},
+{t:'10:00',n:'Breakfast — Poha + Yogurt + Shake',d:'Poha: rinse + drain · heat oil · mustard seeds · onion+chili+turmeric 2min · poha 3min · lemon+coriander\nWith 150g yogurt + protein shake. ~550 kcal / 35g protein.'},
+{t:'11:00',n:'Meal Prep Block 90 min',d:'STEP 1 — Dal 20 min: 2 cups dal · cook · fridge\nSTEP 2 — Rice+Quinoa 25 min (parallel)\nSTEP 3 — Protein 15 min: tofu/paneer pan-fried golden\nSTEP 4 — Chop veg 10 min: zip bags 3–4 days\nSTEP 5 — Overnight oats ×4 jars: 60g oats+soy milk+chia+berries\nSTEP 6 — Snack bags: chana+almonds+walnuts ×4\nSaves 40+ min/day'},
+{t:'13:00',n:'Lunch — Meal Prep Bowl',d:'Dal + rice/quinoa + protein + salad. ~550 kcal.'},
+{t:'14:30',n:'Read + Relax',d:'Guilt-free downtime.'},
+{t:'16:00',n:'Snack',d:'Protein shake or yogurt bowl.'},
+{t:'18:30',n:'Dinner — Chana Salad + Roti + Yogurt',d:''},
+{t:'19:15',n:'After-Dinner Walk 25 min',d:'Waterfront. Enjoy it.'},
+{t:'19:50',n:'Meditation 10 min',d:''},{t:'20:05',n:'Call Mom 5 min',d:''},
+{t:'20:15',n:'French 15 min',d:''},{t:'20:35',n:'Diary 10 min',d:''},
+{t:'21:00',n:'Light Stretch 10 min',d:'Hips + hamstrings + chest + shoulders.'},
+{t:'22:00',n:'Wind-down max 20 min',d:'1 episode or 20 min scroll. Then screens off.'},
+{t:'22:30',n:'Sleep',d:''}],
+0:[{t:'08:00',n:'Wake • Hydrate',d:'Easy Sunday. 500mL water. Supplements.'},
+{t:'08:30',n:'Recovery Mobility + Walk',d:'20 min mobility: cat-cow + hip circles + shoulder rolls + forward fold\n30 min easy walk. HR under 120. Waterfront. Active recovery only.'},
+{t:'09:30',n:'Breakfast',d:'Oats or idli+sambar + 150g yogurt.'},
+{t:'11:00',n:'Weekly Review + Plan 30 min',d:'1. Log weight + waist in Apple Health\n2. Review: training, meals, sleep\n3. Plan next week\n4. Check supplement stock\n5. Write focus intention for the week'},
+{t:'12:30',n:'Lunch — Rajma/Chole + Rice + Salad',d:''},
+{t:'15:00',n:'Snack',d:'Protein shake or yogurt.'},
+{t:'17:00',n:'Small Grocery Top-Up',d:'Only what ran out. Max 20 min. No Frills or Food Basics.'},
+{t:'18:30',n:'Dinner — Tofu Stir Fry + Quinoa',d:'~550 kcal / 30g protein.'},
+{t:'19:15',n:'After-Dinner Walk 25 min',d:'Reset for the week ahead.'},
+{t:'19:50',n:'Meditation 10 min',d:''},{t:'20:05',n:'Call Mom 5 min',d:''},
+{t:'20:15',n:'French 15 min',d:''},{t:'20:40',n:'Read 20 min',d:''},
+{t:'21:05',n:'Diary 10 min',d:''},
+{t:'22:00',n:'Supplements + Shutdown',d:'Prep for Monday. Clothes ready. Water bottle. Screens off.'},
+{t:'22:30',n:'Sleep',d:'Good week starts now.'}]};
+
+const GROCERY_ITEMS=[
+  {name:'Tofu ×3 blocks',cat:'Protein',c:'#2a2050'},{name:'Paneer 400g',cat:'Protein',c:'#2a2050'},
+  {name:'Greek yogurt large',cat:'Protein',c:'#2a2050'},{name:'Soy milk 2L',cat:'Protein',c:'#2a2050'},
+  {name:'Protein powder',cat:'Protein',c:'#2a2050'},
+  {name:'Brown rice 2kg',cat:'Grains',c:'#1a2510'},{name:'Oats large bag',cat:'Grains',c:'#1a2510'},
+  {name:'Quinoa 500g',cat:'Grains',c:'#1a2510'},{name:'Atta 5kg',cat:'Grains',c:'#1a2510'},
+  {name:'Besan 1kg',cat:'Grains',c:'#1a2510'},{name:'Multigrain bread',cat:'Grains',c:'#1a2510'},
+  {name:'Moong dal',cat:'Legumes',c:'#1a1f2e'},{name:'Toor dal',cat:'Legumes',c:'#1a1f2e'},
+  {name:'Chickpeas ×4 cans',cat:'Legumes',c:'#1a1f2e'},{name:'Rajma ×2 cans',cat:'Legumes',c:'#1a1f2e'},
+  {name:'Spinach 500g',cat:'Veg',c:'#0d2010'},{name:'Broccoli',cat:'Veg',c:'#0d2010'},
+  {name:'Bell peppers ×3',cat:'Veg',c:'#0d2010'},{name:'Onion ×4',cat:'Veg',c:'#0d2010'},
+  {name:'Tomato ×4',cat:'Veg',c:'#0d2010'},{name:'Cucumber ×3',cat:'Veg',c:'#0d2010'},
+  {name:'Bananas ×6',cat:'Fruit',c:'#2a1f00'},{name:'Berries 500g',cat:'Fruit',c:'#2a1f00'},
+  {name:'Apples ×4',cat:'Fruit',c:'#2a1f00'},
+  {name:'Peanut butter (natural)',cat:'Fats',c:'#1a1000'},{name:'Almonds 200g',cat:'Fats',c:'#1a1000'},
+  {name:'Olive oil',cat:'Fats',c:'#1a1000'},
+  {name:'Lemons ×4',cat:'Spices',c:'#1a1a1a'},{name:'Turmeric',cat:'Spices',c:'#1a1a1a'},
+  {name:'Cumin seeds',cat:'Spices',c:'#1a1a1a'},{name:'Garam masala',cat:'Spices',c:'#1a1a1a'},
+  {name:'Coriander powder',cat:'Spices',c:'#1a1a1a'},{name:'Mint bunch',cat:'Spices',c:'#1a1a1a'}
+];
+
+const SUPPS_M=[
+  {n:'Kirkland Multivitamin',e:'daily — covers D3, B12, Zinc, C, E, A'},
+  {n:'NOW Foods Lutein 10mg + Zeaxanthin',e:'daily — lazy eye support'},
+  {n:'Algae Omega-3 1 cap',e:'daily — eye + brain + joints'},
+  {n:'Glucomannan 1 cap + full glass water',e:'30 min before breakfast'}
+];
+const SUPPS_E=[
+  {n:'Creatine monohydrate 3–5g in water',e:'daily'},
+  {n:'Vitamin B12 1000mcg',e:'Mon / Wed / Fri only'}
+];
+
+const MEALS_WD={
+  1:[{t:'Breakfast',m:'Protein Oats',d:'60g oats + soy milk + 1 scoop protein + chia + berries',p:35},
+     {t:'Lunch',m:'Dal + Rice + Sabzi + Salad',d:'1 cup dal + 1 cup rice + sabzi + salad',p:25},
+     {t:'Snack',m:'Protein Shake or Wrap',d:'Shake or tofu/paneer wrap + mint chutney',p:24},
+     {t:'Dinner',m:'Tofu/Paneer Curry + 2 Rotis',d:'~600 kcal / 35g protein',p:35}],
+  2:[{t:'Breakfast',m:'Overnight Oats',d:'Pre-made jar · chia + berries + protein',p:30},
+     {t:'Lunch',m:'Rajma Quinoa Bowl + Yogurt',d:'Rajma + quinoa + 150g yogurt',p:30},
+     {t:'Snack',m:'Protein Shake',d:'1 scoop + 300mL soy milk',p:25},
+     {t:'Dinner',m:'Home Curry or Chipotle (once/week)',d:'~600–750 kcal',p:35}],
+  3:[{t:'Breakfast',m:'Besan Chilla + Yogurt',d:'2–3 cheelas + 150g Greek yogurt + mint chutney',p:28},
+     {t:'Lunch',m:'Dal + Rice + Salad',d:'From meal prep',p:25},
+     {t:'Snack',m:'Roasted chana + yogurt',d:'~200 kcal',p:10},
+     {t:'Dinner',m:'Post-Badminton Wrap + Yogurt',d:'~450 kcal / 30g protein',p:30}],
+  4:[{t:'Breakfast',m:'Overnight Oats',d:'Pre-made jar',p:30},
+     {t:'Lunch',m:'Tofu Bhurji + Roti + Salad',d:'~500 kcal / 28g protein',p:28},
+     {t:'Snack',m:'Roasted chana + tea',d:'~120 kcal',p:6},
+     {t:'Dinner',m:'Early Light Dinner (pre-therapy)',d:'Rice + dal + veg · ~450 kcal',p:20}],
+  5:[{t:'Breakfast',m:'Protein Smoothie + Toast',d:'Soy milk + protein + berries + PB + spinach',p:35},
+     {t:'Lunch',m:'Paneer Quinoa Bowl',d:'Paneer + quinoa + salad',p:30},
+     {t:'Snack',m:'Protein Shake',d:'1 scoop + soy milk',p:25},
+     {t:'Dinner',m:'Dal + Tofu + Veg',d:'~600 kcal / 30g protein',p:30}],
+  6:[{t:'Breakfast',m:'Poha + Yogurt + Protein Shake',d:'~550 kcal / 35g protein',p:35},
+     {t:'Lunch',m:'Meal Prep Bowl',d:'Dal + rice/quinoa + protein + salad',p:28},
+     {t:'Snack',m:'Protein shake or yogurt bowl',d:'~200 kcal',p:20},
+     {t:'Dinner',m:'Chana Salad + Roti + Yogurt',d:'~500 kcal / 25g protein',p:25}],
+  0:[{t:'Breakfast',m:'Idli + Sambar + Yogurt',d:'~450 kcal / 25g protein',p:25},
+     {t:'Lunch',m:'Rajma/Chole + Rice + Salad',d:'~600 kcal',p:25},
+     {t:'Snack',m:'Protein shake',d:'~200 kcal',p:25},
+     {t:'Dinner',m:'Tofu Stir Fry + Quinoa',d:'~550 kcal / 30g protein',p:30}]
+};
+
+const WORKOUT_D={
+  1:{n:'Lower Body + Zone 2 Run',items:[{e:'Zone 2 Run',s:'1',r:'35 min',rest:'—',note:'HR 130–150 · waterfront'},{e:'Goblet Squat',s:'4',r:'10',rest:'60s',note:'youtu.be/MeIiIdhvXT4'},{e:'Romanian Deadlift',s:'3',r:'12',rest:'60s',note:'youtu.be/2SHsk9AzdjA'},{e:'Walking Lunges',s:'3',r:'12 each',rest:'60s',note:''},{e:'Calf Raises',s:'3',r:'15',rest:'45s',note:''},{e:'Dead Bug',s:'3',r:'10 each',rest:'45s',note:''}]},
+  2:{n:'Upper Body + HYROX Intervals',items:[{e:'Push-ups',s:'4',r:'15',rest:'60s',note:'youtu.be/IODxDxX7oi4'},{e:'Dumbbell Row',s:'3',r:'12 each',rest:'60s',note:''},{e:'Shoulder Press',s:'3',r:'12',rest:'60s',note:''},{e:'Lat Pulldown',s:'3',r:'12',rest:'60s',note:''},{e:'Bicep Curl',s:'3',r:'12',rest:'45s',note:''},{e:'Tricep Overhead',s:'3',r:'12',rest:'45s',note:''},{e:'Burpee Broad Jumps',s:'5',r:'5',rest:'45s',note:'youtu.be/auBLPXO8Fww'},{e:'SkiErg',s:'5',r:'10 pulls',rest:'45s',note:'search: hyrox skierg'}]},
+  3:{n:'Light Mobility + Badminton',items:[{e:'Cat-cow',s:'1',r:'10',rest:'—',note:''},{e:'Hip circles',s:'1',r:'10 each',rest:'—',note:''},{e:'Badminton',s:'1',r:'Full session',rest:'—',note:'Treat as HYROX cardio'}]},
+  4:{n:'Tempo Run or Row 40 min',items:[{e:'Tempo Run/Row',s:'1',r:'30 min',rest:'—',note:'70–80% max HR'}]},
+  5:{n:'HYROX Circuit — 4 Rounds',items:[{e:'Wall Balls',s:'4',r:'15',rest:'30s',note:'youtu.be/f1N2UQ7d6h8'},{e:'Farmer Carry',s:'4',r:'20m each',rest:'30s',note:'Heavy · spine neutral'},{e:'Sandbag Lunges',s:'4',r:'10 each',rest:'45s',note:''},{e:'Burpee Broad Jumps',s:'4',r:'8',rest:'45s',note:'youtu.be/auBLPXO8Fww'}]},
+  6:{n:'Long Easy Run/Walk 60 min',items:[{e:'Easy Run/Walk',s:'1',r:'50 min',rest:'—',note:'HR under 140 · waterfront'}]},
+  0:{n:'Active Recovery + Walk',items:[{e:'Mobility',s:'1',r:'20 min',rest:'—',note:'cat-cow + hip circles + shoulder rolls'},{e:'Easy Walk',s:'1',r:'30 min',rest:'—',note:'HR under 120'}]}
+};
+
+function save(k,v){localStorage.setItem(SK+k,JSON.stringify(v))}
+function load(k,d){const v=localStorage.getItem(SK+k);return v?JSON.parse(v):d}
+
+function show(id,btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='budget') initBudget();
+  if(id==='split') renderSplit();
+}
+
+// TODAY
+function initToday(){
+  const now=new Date();
+  document.getElementById('todayDate').textContent=DAYS[now.getDay()]+', '+now.getDate()+' '+MONTHS[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('weatherBanner').textContent='🌤 '+(WEATHER[now.getMonth()]||'Check weather.gc.ca');
+  const tasks=SCHED[now.getDay()]||SCHED[1];
+  const dKey='tasks_'+now.toDateString();
+  let states=load(dKey,{});
+  const list=document.getElementById('taskList');
+  list.innerHTML='';
+  tasks.forEach((task,i)=>{
+    const done=states[i+'_d']||false,cancelled=states[i+'_c']||false;
+    const el=document.createElement('div');el.className='ti';
+    el.innerHTML=`<input type="checkbox" id="cb${i}" ${done?'checked':''} onchange="toggleTask(${i},'${dKey}',${tasks.length})"/>
+    <div class="tb"><div class="ttm">${task.t}</div>
+    <div class="tt ${done?'done':''}" onclick="expandTask(${i})">${task.n}</div>
+    ${task.d?`<div class="td" id="det${i}">${task.d}</div>`:''}</div>
+    ${task.d?`<button class="tsk ${cancelled?'c':''}" id="sk${i}" onclick="cancelTask(${i},'${dKey}')">${cancelled?'✕':'Skip'}</button>`:''}`;
+    list.appendChild(el);
+  });
+  updateTaskBar(tasks.length,dKey);
+}
+function expandTask(i){const d=document.getElementById('det'+i);if(d)d.classList.toggle('open')}
+function toggleTask(i,k,total){
+  let s=load(k,{});s[i+'_d']=document.getElementById('cb'+i).checked;save(k,s);
+  const t=document.querySelector(`#cb${i} ~ .tb .tt`);if(t)t.classList.toggle('done',s[i+'_d']);
+  updateTaskBar(total,k);
+}
+function cancelTask(i,k){
+  let s=load(k,{});s[i+'_c']=!s[i+'_c'];save(k,s);
+  const b=document.getElementById('sk'+i);b.classList.toggle('c',s[i+'_c']);b.textContent=s[i+'_c']?'✕':'Skip';
+}
+function updateTaskBar(total,k){
+  let s=load(k,{});let done=0;
+  for(let i=0;i<total;i++)if(s[i+'_d'])done++;
+  const pct=Math.round(done/total*100);
+  document.getElementById('tbar').style.width=pct+'%';
+  document.getElementById('tdone').textContent=done+' done';
+  document.getElementById('ttot').textContent=total+' tasks · '+pct+'%';
+}
+
+// YEAR PLAN
+function loadWeekPlan(){
+  const d=new Date(document.getElementById('planDate').value);
+  if(isNaN(d)){alert('Pick a date first');return}
+  const mon=new Date(d);mon.setDate(d.getDate()-d.getDay()+1);
+  let html='';
+  for(let i=0;i<7;i++){
+    const day=new Date(mon);day.setDate(mon.getDate()+i);
+    const wd=day.getDay();
+    const tasks=SCHED[wd]||SCHED[1];
+    html+=`<div class="card"><h3>${DAYS[wd]} ${day.getDate()} ${MONTHS[day.getMonth()]}</h3>
+    <div style="font-size:12px;color:var(--muted)">${WEATHER[day.getMonth()]||''}</div>
+    <div style="margin-top:8px">`;
+    tasks.slice(0,6).forEach(t=>{html+=`<div style="display:flex;gap:6px;padding:3px 0;font-size:12px;border-bottom:1px solid var(--border)"><span style="color:var(--accent);min-width:38px">${t.t}</span><span>${t.n}</span></div>`});
+    if(tasks.length>6)html+=`<div style="font-size:11px;color:var(--muted);margin-top:4px">+${tasks.length-6} more tasks...</div>`;
+    html+='</div></div>';
+  }
+  document.getElementById('weekPlanOutput').innerHTML=html;
+}
+
+// BUDGET
+const CAPS={groceries:280,transit:100,eating:80,supps:40,misc:100};
+function initBudget(){
+  const now=new Date();
+  document.getElementById('budgetMonth').textContent=MONTHS[now.getMonth()]+' '+now.getFullYear()+' budget';
+  const spends=load('spends',[]);
+  renderSpendLog(spends);updateBudgetBars(spends);
+}
+function logSpend(){
+  const desc=document.getElementById('sdesc').value.trim();
+  const amt=parseFloat(document.getElementById('samt').value);
+  const cat=document.getElementById('scat').value;
+  if(!desc||isNaN(amt)||amt<=0)return alert('Enter description and amount.');
+  const spends=load('spends',[]);
+  spends.push({desc,amt,cat,date:new Date().toLocaleDateString()});
+  save('spends',spends);
+  document.getElementById('sdesc').value='';document.getElementById('samt').value='';
+  renderSpendLog(spends);updateBudgetBars(spends);
+}
+function delSpend(i){const s=load('spends',[]);s.splice(i,1);save('spends',s);renderSpendLog(s);updateBudgetBars(s);}
+function renderSpendLog(spends){
+  const el=document.getElementById('spendLog');
+  if(!spends.length){el.innerHTML='<div style="color:var(--muted);font-size:12px">Nothing logged yet.</div>';return}
+  el.innerHTML=spends.slice().reverse().map((s,ri)=>{
+    const i=spends.length-1-ri;
+    return`<div class="lr"><div><div style="font-weight:500">${s.desc}</div><div style="font-size:11px;color:var(--muted)">${s.date} · ${s.cat}</div></div><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--accent2);font-weight:600">$${s.amt.toFixed(2)}</span><button class="ldl" onclick="delSpend(${i})">×</button></div></div>`}).join('');
+}
+function updateBudgetBars(spends){
+  let t={groceries:0,transit:0,eating:0,supps:0,misc:0},total=0;
+  spends.forEach(s=>{t[s.cat]=(t[s.cat]||0)+s.amt;total+=s.amt;});
+  [['groceries','gS','gF'],['transit','tS','tF'],['eating','eS','eF'],['supps','ssS','ssF'],['misc','mS','mF']].forEach(([cat,lbl,fill])=>{
+    const spent=t[cat]||0,cap=CAPS[cat],pct=Math.min(spent/cap*100,100);
+    const col=pct<70?'bg':pct<100?'bw':'br';
+    const f=document.getElementById(fill);const l=document.getElementById(lbl);
+    if(f){f.className='bar-fill '+col;f.style.width=pct+'%'}
+    if(l)l.textContent='$'+spent.toFixed(0)+'/$'+cap;
+  });
+  document.getElementById('spentStat').textContent='$'+total.toFixed(0);
+  document.getElementById('leftStat').textContent='$'+(1030-total).toFixed(0);
+}
+
+// GROCERY
+function initGrocery(){
+  const checked=load('groc',{});
+  const customs=load('groc_custom',[]);
+  const allItems=[...GROCERY_ITEMS,...customs.map(n=>({name:n,cat:'Custom',c:'#1a1a2e'}))];
+  document.getElementById('groceryList').innerHTML=allItems.map((item,i)=>`
+    <div class="gi ${checked[i]?'ck':''}" id="gi${i}">
+      <input type="checkbox" ${checked[i]?'checked':''} onchange="toggleGrocery(${i})"/>
+      <span>${item.name}</span>
+      <span class="ct" style="background:${item.c};color:#aaaadd">${item.cat}</span>
+    </div>`).join('');
+}
+function toggleGrocery(i){const c=load('groc',{});c[i]=!c[i];save('groc',c);document.getElementById('gi'+i).classList.toggle('ck',c[i]);}
+function resetGrocery(){save('groc',{});initGrocery();}
+function addCustomGrocery(){
+  const v=document.getElementById('customItem').value.trim();
+  if(!v)return;
+  const c=load('groc_custom',[]);c.push(v);save('groc_custom',c);
+  document.getElementById('customItem').value='';
+  initGrocery();
+}
+
+// SUPPS
+function initSupps(){
+  const key='supps_'+new Date().toDateString();
+  const taken=load(key,{});
+  document.getElementById('suppMorning').innerHTML=SUPPS_M.map((s,i)=>`
+    <div class="sr2"><div><div style="font-weight:500">${s.n}</div><div style="font-size:11px;color:var(--muted)">${s.e}</div></div>
+    <input type="checkbox" ${taken['m'+i]?'checked':''} onchange="toggleSupp('m${i}','${key}')"/></div>`).join('');
+  document.getElementById('suppEvening').innerHTML=SUPPS_E.map((s,i)=>`
+    <div class="sr2"><div><div style="font-weight:500">${s.n}</div><div style="font-size:11px;color:var(--muted)">${s.e}</div></div>
+    <input type="checkbox" ${taken['e'+i]?'checked':''} onchange="toggleSupp('e${i}','${key}')"/></div>`).join('');
+}
+function toggleSupp(id,key){const t=load(key,{});t[id]=!t[id];save(key,t);}
+
+// MEALS
+function initMeals(){
+  const wd=new Date().getDay();
+  document.getElementById('mealDay').textContent=DAYS[wd]+' meal plan';
+  const meals=MEALS_WD[wd]||MEALS_WD[1];
+  document.getElementById('mealPlan').innerHTML=meals.map(m=>`
+    <div class="card"><h2>${m.t}</h2><h3>${m.m}</h3>
+    <div style="font-size:12px;color:var(--muted)">${m.d}</div>
+    <span class="pill pg" style="margin-top:6px;display:inline-block">+${m.p}g protein</span></div>`).join('');
+}
+let protTotal=load('prot_'+new Date().toDateString(),0);
+function updateProtBar(){
+  const pct=Math.min(protTotal/140*100,100);
+  document.getElementById('protBar').style.width=pct+'%';
+  document.getElementById('protLabel').textContent=protTotal+'g logged';
+}
+function addProtein(){const v=parseFloat(document.getElementById('protInput').value);if(isNaN(v)||v<=0)return;protTotal+=v;save('prot_'+new Date().toDateString(),protTotal);document.getElementById('protInput').value='';updateProtBar();}
+function resetProtein(){protTotal=0;save('prot_'+new Date().toDateString(),0);updateProtBar();}
+
+// WORKOUT
+function initWorkout(){
+  const wd=new Date().getDay();const w=WORKOUT_D[wd]||WORKOUT_D[1];
+  document.getElementById('workoutDay').textContent=DAYS[wd]+' — '+w.n;
+  document.getElementById('workoutContent').innerHTML=`<div class="card"><h2>${w.n}</h2>
+    <table style="width:100%;font-size:12px;border-collapse:collapse">
+    <tr style="color:var(--muted);font-size:10px;text-transform:uppercase">
+      <th style="text-align:left;padding:3px 0">Exercise</th>
+      <th style="text-align:center;padding:3px">Sets</th>
+      <th style="text-align:center;padding:3px">Reps</th>
+      <th style="text-align:center;padding:3px">Rest</th>
+    </tr>
+    ${w.items.map(it=>`<tr style="border-top:1px solid var(--border)">
+      <td style="padding:6px 0"><div style="font-weight:500">${it.e}</div>${it.note?`<div style="font-size:10px;color:var(--accent)">${it.note}</div>`:''}</td>
+      <td style="text-align:center;color:var(--accent2)">${it.s}</td>
+      <td style="text-align:center">${it.r}</td>
+      <td style="text-align:center;color:var(--muted)">${it.rest}</td>
+    </tr>`).join('')}
+    </table></div>`;
+}
+
+// ─── BILL SPLITTER ────────────────────────────────────────────────────────────
+const COLORS=['#7c6af7','#4caf86','#f7a76c','#e05c5c','#5cc8e0','#e05ca0','#a0e05c'];
+
+function addFriend(){
+  const name=document.getElementById('friendName').value.trim();
+  if(!name)return;
+  const friends=load('friends',[]);
+  if(friends.includes(name))return alert('Already added.');
+  friends.push(name);save('friends',friends);
+  document.getElementById('friendName').value='';
+  renderSplit();
+}
+
+function renderSplit(){
+  const friends=load('friends',[]);
+  const expenses=load('expenses',[]);
+
+  // Friend list
+  document.getElementById('friendList').innerHTML=friends.length?friends.map((f,i)=>`
+    <div class="friend-row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="friend-badge" style="background:${COLORS[i%COLORS.length]}33;color:${COLORS[i%COLORS.length]}">${f[0].toUpperCase()}</div>
+        <span>${f}</span>
+      </div>
+      <button class="btn btn-r btn-sm" onclick="removeFriend(${i})">Remove</button>
+    </div>`).join(''):'<div style="font-size:12px;color:var(--muted)">No friends added yet.</div>';
+
+  // Paid-by dropdown
+  const allPeople=['You',...friends];
+  document.getElementById('expPaidBy').innerHTML=allPeople.map(p=>`<option value="${p}">${p}</option>`).join('');
+
+  // Split checkboxes
+  document.getElementById('splitCheckboxes').innerHTML=allPeople.map(p=>`
+    <label style="display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer">
+      <input type="checkbox" value="${p}" checked style="accent-color:var(--accent)"/> ${p}
+    </label>`).join('');
+
+  // Owe summary
+  let balances={};
+  allPeople.forEach(p=>{balances[p]=0;});
+  expenses.forEach(exp=>{
+    const share=exp.amt/exp.split.length;
+    exp.split.forEach(p=>{balances[p]=(balances[p]||0)-share;});
+    balances[exp.paidBy]=(balances[exp.paidBy]||0)+exp.amt;
+  });
+
+  // Simplify debts
+  let owes=[];
+  let pos=allPeople.filter(p=>balances[p]>0.01).map(p=>({p,v:balances[p]}));
+  let neg=allPeople.filter(p=>balances[p]<-0.01).map(p=>({p,v:-balances[p]}));
+  while(pos.length&&neg.length){
+    const p=pos[0],n=neg[0];
+    const amt=Math.min(p.v,n.v);
+    owes.push({from:n.p,to:p.p,amt});
+    p.v-=amt;n.v-=amt;
+    if(p.v<0.01)pos.shift();
+    if(n.v<0.01)neg.shift();
+  }
+
+  document.getElementById('oweSummary').innerHTML=owes.length?owes.map((o,i)=>`
+    <div class="owe-row">
+      <span><b style="color:var(--red)">${o.from}</b> owes <b style="color:var(--green)">${o.to}</b></span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:700;color:var(--accent2)">$${o.amt.toFixed(2)}</span>
+        <button class="settle-btn" onclick="settleDebt(${i})">Settled ✓</button>
+      </div>
+    </div>`).join(''):'<div style="font-size:12px;color:var(--green)">✅ All settled up!</div>';
+
+  // Expense history
+  document.getElementById('expHistory').innerHTML=expenses.length?expenses.slice().reverse().map((e,ri)=>{
+    const i=expenses.length-1-ri;
+    return`<div class="split-item">
+      <div style="display:flex;justify-content:space-between;font-weight:600">${e.desc}<span style="color:var(--accent2)">$${e.amt.toFixed(2)}</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">Paid by <b style="color:var(--text)">${e.paidBy}</b> · split: ${e.split.join(', ')} · each: $${(e.amt/e.split.length).toFixed(2)}</div>
+      <div style="font-size:10px;color:var(--muted)">${e.date}</div>
+      <button class="btn btn-r btn-sm" style="margin-top:4px" onclick="delExpense(${i})">Delete</button>
+    </div>`;}).join(''):'<div style="font-size:12px;color:var(--muted)">No expenses yet.</div>';
+}
+
+function removeFriend(i){const f=load('friends',[]);f.splice(i,1);save('friends',f);renderSplit();}
+
+function addExpense(){
+  const desc=document.getElementById('expDesc').value.trim();
+  const amt=parseFloat(document.getElementById('expAmt').value);
+  const paidBy=document.getElementById('expPaidBy').value;
+  const checked=[...document.querySelectorAll('#splitCheckboxes input:checked')].map(el=>el.value);
+  if(!desc||isNaN(amt)||amt<=0)return alert('Fill in description and amount.');
+  if(checked.length<2)return alert('Select at least 2 people to split between.');
+  const expenses=load('expenses',[]);
+  expenses.push({desc,amt,paidBy,split:checked,date:new Date().toLocaleDateString()});
+  save('expenses',expenses);
+  document.getElementById('expDesc').value='';document.getElementById('expAmt').value='';
+  renderSplit();
+}
+
+function delExpense(i){const e=load('expenses',[]);e.splice(i,1);save('expenses',e);renderSplit();}
+
+function settleDebt(i){
+  // Recalculate and add a settlement expense to zero it out
+  const friends=load('friends',[]);
+  const allPeople=['You',...friends];
+  const expenses=load('expenses',[]);
+  let balances={};
+  allPeople.forEach(p=>{balances[p]=0;});
+  expenses.forEach(exp=>{
+    const share=exp.amt/exp.split.length;
+    exp.split.forEach(p=>{balances[p]=(balances[p]||0)-share;});
+    balances[exp.paidBy]=(balances[exp.paidBy]||0)+exp.amt;
+  });
+  let pos=allPeople.filter(p=>balances[p]>0.01).map(p=>({p,v:balances[p]}));
+  let neg=allPeople.filter(p=>balances[p]<-0.01).map(p=>({p,v:-balances[p]}));
+  let owes=[];
+  while(pos.length&&neg.length){
+    const p=pos[0],n=neg[0];const amt=Math.min(p.v,n.v);
+    owes.push({from:n.p,to:p.p,amt});p.v-=amt;n.v-=amt;
+    if(p.v<0.01)pos.shift();if(n.v<0.01)neg.shift();
+  }
+  if(owes[i]){
+    const o=owes[i];
+    expenses.push({desc:`Settlement: ${o.from}→${o.to}`,amt:o.amt,paidBy:o.from,split:[o.from,o.to],date:new Date().toLocaleDateString(),settled:true});
+    save('expenses',expenses);renderSplit();
+  }
+}
+
+// SAVINGS
+function initSavings(){
+  const total=load('sav',0);
+  document.getElementById('savNum').textContent='$'+total.toFixed(0);
+  const pct=Math.min(total/270*100,100);
+  document.getElementById('savBar').style.width=pct+'%';
+  document.getElementById('savLabel').textContent='$'+total.toFixed(0)+' of $270';
+  document.getElementById('savPct').textContent=Math.round(pct)+'%';
+}
+function addSaving(){const v=parseFloat(document.getElementById('savInput').value);if(isNaN(v)||v<=0)return;const t=load('sav',0)+v;save('sav',t);document.getElementById('savInput').value='';initSavings();}
+function resetSavings(){save('sav',0);initSavings();}
+
+// INIT ALL
+initToday();initGrocery();initSupps();initMeals();initWorkout();initSavings();updateProtBar();
+</script>
+</body>
+</html>
